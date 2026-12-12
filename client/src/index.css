@@ -91,3 +91,59 @@ button:focus-visible, input:focus-visible { outline: 3px solid #d6383855; outlin
 .ref-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }.ref-item { background: #f3f1ec; border-radius: 9px; padding: 12px; display: flex; flex-direction: column; gap: 5px; }
 .ref-item strong { font-size: 12px; color: #263139; }.ref-item code { font-family: "Space Grotesk", monospace; font-size: 12px; color: #d63838; font-weight: 700; }.ref-item small { color: #8a9190; font-size: 10px; }.ref-item b { font-family: "Space Grotesk", sans-serif; font-size: 16px; color: #202c31; }
 @media (max-width: 700px) { .ref-grid { grid-template-columns: repeat(2, 1fr); } .ref-card { padding: 20px 16px; } }
+
+/* ---- celular: letras maiores (pedido do Leandro 12/12/2026) ---- */
+@media (max-width: 700px) {
+  .brand-sub, .topbar small { font-size: 11px; }
+  .install-btn { font-size: 13px; padding: 10px 12px; }
+  .eyebrow, .section-kicker { font-size: 12px; }
+  .hero-copy p { font-size: 16px; }
+  .hero-micro span { font-size: 13px; }
+  .card-heading h2, .result-card h2, .quick-card h2, .ref-card h2 { font-size: 26px; }
+  .ghost-button, .icon-button { font-size: 13px; }
+  .field-label > span:first-child { font-size: 16px; }
+  .field-hint { font-size: 12px; }
+  .material-chip { min-height: 64px; padding: 10px 12px; }
+  .material-chip strong { font-size: 15px; }
+  .material-chip small { font-size: 13px; }
+  .shape-chip { min-height: 92px; padding: 12px; }
+  .shape-chip strong { font-size: 15px; }
+  .shape-chip small { font-size: 12px; }
+  .unit-badge { font-size: 12px; }
+  .input-wrap > span { font-size: 13px; }
+  .input-shell input { font-size: 18px; padding: 13px 10px; }
+  .input-shell b { font-size: 12px; }
+  .inline-note, .inline-alert { font-size: 13px; }
+  .primary-button, .secondary-button { font-size: 15px; min-height: 50px; }
+  .result-status { font-size: 12px; }
+  .weight-readout > span { font-size: 12px; }
+  .tonnes-line { font-size: 14px; }
+  .result-details span { font-size: 11px; }
+  .result-details strong { font-size: 15px; }
+  .result-details small { font-size: 12px; }
+  .sketch-tag { font-size: 11px; }
+  .svg-label { font-size: 12px; }
+  .formula-title { font-size: 12px; }
+  .formula-card code { font-size: 15px; }
+  .formula-card p { font-size: 13px; }
+  .safety-card strong { font-size: 14px; }
+  .safety-card p { font-size: 13px; }
+  .empty-history p { font-size: 14px; }
+  .empty-history span, .history-main small { font-size: 12px; }
+  .history-main strong { font-size: 14px; }
+  .history-weight { font-size: 18px; }
+  .quick-card p, .quick-example { font-size: 13px; }
+  .quick-formula { font-size: 24px; }
+  .ref-sub { font-size: 13px; }
+  .ref-item strong { font-size: 15px; }
+  .ref-item code { font-size: 14px; }
+  .ref-item small { font-size: 12px; }
+  .ref-item b { font-size: 18px; }
+  .footer { font-size: 12px; }
+}
+@media (max-width: 390px) {
+  .material-grid, .shape-grid { grid-template-columns: repeat(2, 1fr); }
+  .inputs-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.field-label { gap: 10px; flex-wrap: wrap; }
+.dimensions-head { gap: 10px; flex-wrap: wrap; }
