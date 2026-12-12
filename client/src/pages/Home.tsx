@@ -22,8 +22,8 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-type MaterialKey = "steel" | "aluminum" | "brass" | "castIron" | "stainless";
-type ShapeKey = "round" | "square" | "rectangular" | "sheet" | "tube";
+type MaterialKey = "steel" | "stainless" | "aluminum" | "copper" | "brass" | "titanium" | "castIron";
+type ShapeKey = "round" | "square" | "rectangular" | "sheet" | "tube" | "rectTube" | "angle";
 
 type Material = {
   label: string;
@@ -57,18 +57,22 @@ type Calculation = {
 
 const materials: Record<MaterialKey, Material> = {
   steel: { label: "Aço carbono", short: "AÇO", density: 7.85, tone: "#dc3d3d", note: "Referência mais usada no chão de fábrica" },
-  aluminum: { label: "Alumínio", short: "AL", density: 2.70, tone: "#72909b", note: "Leve e com baixa densidade" },
-  brass: { label: "Latão", short: "LATÃO", density: 8.50, tone: "#c58a2a", note: "Liga amarela, mais pesada que o aço" },
-  castIron: { label: "Ferro fundido", short: "F°F", density: 7.20, tone: "#68707a", note: "Use a densidade do material da peça" },
-  stainless: { label: "Aço inox", short: "INOX", density: 8.00, tone: "#8c98a5", note: "Valor médio para estimativa prática" },
+  stainless: { label: "Aço inox", short: "INOX", density: 7.90, tone: "#8c98a5", note: "≈ aço + 0,6 %" },
+  aluminum: { label: "Alumínio", short: "AL", density: 2.70, tone: "#72909b", note: "≈ aço × 0,344" },
+  copper: { label: "Cobre", short: "CU", density: 8.96, tone: "#c8643c", note: "≈ aço × 1,14" },
+  brass: { label: "Latão", short: "LATÃO", density: 8.50, tone: "#c58a2a", note: "≈ aço × 1,08" },
+  titanium: { label: "Titânio", short: "TI", density: 4.51, tone: "#9aa6c4", note: "≈ aço × 0,575" },
+  castIron: { label: "Ferro fundido", short: "F°F", density: 7.20, tone: "#68707a", note: "≈ aço × 0,917" },
 };
 
 const shapes: Record<ShapeKey, { label: string; helper: string; icon: string }> = {
   round: { label: "Redondo maciço", helper: "barra, tarugo ou eixo", icon: "round" },
   square: { label: "Quadrado maciço", helper: "barra quadrada", icon: "square" },
-  rectangular: { label: "Retangular / chato", helper: "barra chata ou bloco", icon: "rectangular" },
+  rectangular: { label: "Barra chata", helper: "retangular ou bloco", icon: "rectangular" },
   sheet: { label: "Chapa", helper: "placa com espessura", icon: "sheet" },
-  tube: { label: "Tubo redondo", helper: "parede oca", icon: "tube" },
+  tube: { label: "Tubo redondo", helper: "Ø externo e parede", icon: "tube" },
+  rectTube: { label: "Tubo retangular", helper: "metalon / quadrado", icon: "rectTube" },
+  angle: { label: "Cantoneira", helper: "abas a e b", icon: "angle" },
 };
 
 const initialForm: FormState = {
@@ -78,7 +82,7 @@ const initialForm: FormState = {
   inner: "60",
   a: "50",
   b: "30",
-  thickness: "10",
+  thickness: "5",
   length: "1000",
   quantity: "1",
 };
@@ -125,6 +129,26 @@ function ShapeSketch({ shape, material }: { shape: ShapeKey; material: Material 
       <svg viewBox="0 0 320 190" className="shape-sketch" role="img" aria-label="Desenho de chapa">
         <path d="M55 64 L255 64 L271 73 L71 73 Z" fill="#f7f7f4" stroke="#263139" strokeWidth="3" /><path d="M55 64 L55 125 L71 134 L71 73 Z" fill="#aab4b7" stroke="#263139" strokeWidth="3" /><path d="M71 73 L271 73 L271 124 L71 134 Z" fill="#d8dcda" stroke="#263139" strokeWidth="3" />
         <line x1="71" y1="151" x2="271" y2="151" stroke="#263139" strokeWidth="2" /><path d="M71 151 l10 -5 v10z M271 151 l-10 -5 v10z" fill="#263139" /><text x="139" y="168" className="svg-label">comprimento</text><text x="150" y="62" className="svg-label">largura</text><text x="28" y="102" className="svg-label" transform="rotate(-90 28 102)">esp.</text>
+      </svg>
+    );
+  }
+  if (shape === "rectTube") {
+    return (
+      <svg viewBox="0 0 320 190" className="shape-sketch" role="img" aria-label="Desenho de tubo retangular">
+        <path d="M60 60 L222 60 L262 80 L100 80 Z" fill="#eef0ed" stroke="#263139" strokeWidth="3" /><path d="M100 80 L262 80 L262 140 L100 140 Z" fill="#cbd2d0" stroke="#263139" strokeWidth="3" />
+        <path d="M60 60 L100 80 L100 140 L60 120 Z" fill="#aab5b8" stroke="#263139" strokeWidth="3" /><path d="M68 70 L92 82 L92 128 L68 116 Z" fill="#f7f7f4" stroke="#263139" strokeWidth="2.5" />
+        <line x1="60" y1="158" x2="262" y2="158" stroke="#263139" strokeWidth="2" /><path d="M60 158 l10 -5 v10z M262 158 l-10 -5 v10z" fill="#263139" /><text x="140" y="175" className="svg-label">comprimento</text>
+        <text x="32" y="98" className="svg-label">b</text><text x="68" y="58" className="svg-label">a</text><text x="104" y="108" className="svg-label" fill={accent}>t</text>
+      </svg>
+    );
+  }
+  if (shape === "angle") {
+    return (
+      <svg viewBox="0 0 320 190" className="shape-sketch" role="img" aria-label="Desenho de cantoneira">
+        <path d="M70 40 L88 40 L88 122 L150 122 L150 140 L70 140 Z" fill="#aab5b8" stroke="#263139" strokeWidth="3" />
+        <path d="M70 40 L88 40 L250 58 L232 58 Z" fill="#eef0ed" stroke="#263139" strokeWidth="3" /><path d="M88 40 L250 58 L250 140 L150 140 L150 122 L88 122 Z" fill="#cbd2d0" stroke="#263139" strokeWidth="3" opacity=".9" />
+        <path d="M150 122 L250 140" stroke="#263139" strokeWidth="2" /><text x="48" y="95" className="svg-label">a</text><text x="106" y="158" className="svg-label">b</text><text x="92" y="58" className="svg-label" fill={accent}>t</text>
+        <line x1="150" y1="170" x2="250" y2="170" stroke="#263139" strokeWidth="2" /><text x="165" y="185" className="svg-label">comprimento</text>
       </svg>
     );
   }
@@ -186,11 +210,24 @@ function App() {
       unitLabel = "kg/m²";
       formula = `${formatNumber(thickness)} × ${formatNumber(material.density)} = ${formatNumber(unitWeight)} kg/m²`;
       dimensions = `${formatNumber(thickness)} mm × ${formatNumber(a)} mm × ${formatNumber(length)} mm`;
-    } else {
-      unitWeight = (Math.PI * (d * d - inner * inner) * material.density) / 4000;
+    } else if (form.shape === "tube") {
+      const t = thickness;
+      unitWeight = (Math.PI * t * (d - t) * material.density) / 1000;
       total = unitWeight * (length / 1000) * quantity;
-      formula = `(${formatNumber(d)}² − ${formatNumber(inner)}²) × ${formatNumber((Math.PI * material.density) / 4000, 5)} = ${formatNumber(unitWeight)} kg/m`;
-      dimensions = `Ø ${formatNumber(d)} / Ø ${formatNumber(inner)} mm × ${formatNumber(length)} mm`;
+      formula = `${formatNumber((Math.PI * material.density) / 1000, 5)} × ${formatNumber(t)} × (${formatNumber(d)} − ${formatNumber(t)}) = ${formatNumber(unitWeight)} kg/m`;
+      dimensions = `Ø ${formatNumber(d)} × ${formatNumber(t)} mm × ${formatNumber(length)} mm`;
+    } else if (form.shape === "rectTube") {
+      const t = thickness;
+      unitWeight = (2 * t * (a + b - 2 * t) * material.density) / 1000;
+      total = unitWeight * (length / 1000) * quantity;
+      formula = `${formatNumber((2 * material.density) / 1000, 5)} × ${formatNumber(t)} × (${formatNumber(a)} + ${formatNumber(b)} − 2×${formatNumber(t)}) = ${formatNumber(unitWeight)} kg/m`;
+      dimensions = `${formatNumber(a)} × ${formatNumber(b)} × ${formatNumber(t)} mm × ${formatNumber(length)} mm`;
+    } else {
+      const t = thickness;
+      unitWeight = (t * (a + b - t) * material.density) / 1000;
+      total = unitWeight * (length / 1000) * quantity;
+      formula = `${formatNumber(material.density / 1000, 5)} × ${formatNumber(t)} × (${formatNumber(a)} + ${formatNumber(b)} − ${formatNumber(t)}) = ${formatNumber(unitWeight)} kg/m`;
+      dimensions = `L ${formatNumber(a)} × ${formatNumber(b)} × ${formatNumber(t)} mm × ${formatNumber(length)} mm`;
     }
     return { unitWeight, total, unitLabel, formula, dimensions, tonnes: total / 1000, area: form.shape === "sheet" ? (a / 1000) * (length / 1000) * quantity : null };
   }, [form.shape, material, values]);
@@ -241,7 +278,8 @@ function App() {
             <div className="dimensions-head"><div className="field-label"><span>Dimensões</span><span className="field-hint">informe tudo em milímetros</span></div><span className="unit-badge">tudo em mm</span></div>
             <div className="inputs-grid">
               {(form.shape === "round" || form.shape === "tube") && <Input label="Diâmetro externo" suffix="mm" value={form.d} onChange={(v) => update("d", v)} />}
-              {form.shape === "tube" && <Input label="Diâmetro interno" suffix="mm" value={form.inner} onChange={(v) => update("inner", v)} />}
+              {form.shape === "tube" && <Input label="Parede" suffix="mm" value={form.thickness} onChange={(v) => update("thickness", v)} />}
+              {(form.shape === "rectTube" || form.shape === "angle") && <><Input label={form.shape === "angle" ? "Aba A" : "Lado A"} suffix="mm" value={form.a} onChange={(v) => update("a", v)} /><Input label={form.shape === "angle" ? "Aba B" : "Lado B"} suffix="mm" value={form.b} onChange={(v) => update("b", v)} /><Input label={form.shape === "angle" ? "Espessura" : "Parede"} suffix="mm" value={form.thickness} onChange={(v) => update("thickness", v)} /></>}
               {form.shape === "square" && <Input label="Lado" suffix="mm" value={form.a} onChange={(v) => update("a", v)} />}
               {form.shape === "rectangular" && <><Input label="Lado A" suffix="mm" value={form.a} onChange={(v) => update("a", v)} /><Input label="Lado B" suffix="mm" value={form.b} onChange={(v) => update("b", v)} /></>}
               {form.shape === "sheet" && <><Input label="Espessura" suffix="mm" value={form.thickness} onChange={(v) => update("thickness", v)} /><Input label="Largura" suffix="mm" value={form.a} onChange={(v) => update("a", v)} /></>}
@@ -249,7 +287,9 @@ function App() {
               <Input label="Quantidade" suffix="peças" value={form.quantity} onChange={(v) => update("quantity", v)} />
             </div>
             <div className="inline-note"><Info size={15} /><span><strong>Como preencher:</strong> use mm em todos os campos. Exemplo: 1 metro de comprimento = <strong>1.000 mm</strong>. O app faz a conversão para você.</span></div>
-            {form.shape === "tube" && values.inner >= values.d && <div className="inline-alert"><TriangleAlert size={15} /> O diâmetro interno precisa ser menor que o externo.</div>}
+            {form.shape === "tube" && values.thickness * 2 >= values.d && <div className="inline-alert"><TriangleAlert size={15} /> A parede precisa ser menor que a metade do diâmetro.</div>}
+            {form.shape === "rectTube" && values.thickness * 2 >= Math.min(values.a, values.b) && <div className="inline-alert"><TriangleAlert size={15} /> A parede precisa ser menor que a metade do lado.</div>}
+            {form.shape === "angle" && values.thickness >= Math.min(values.a, values.b) && <div className="inline-alert"><TriangleAlert size={15} /> A espessura precisa ser menor que as abas.</div>}
             <div className="action-row"><button className="primary-button" onClick={saveCalculation}><Calculator size={18} /> Calcular e salvar <span>⌘ Enter</span></button><button className="secondary-button" onClick={copyResult}>{copied ? <Check size={17} /> : <Copy size={17} />} {copied ? "Copiado" : "Copiar resumo"}</button></div>
           </section>
 
@@ -262,6 +302,19 @@ function App() {
 
         <section className="lower-grid"><div className="history-card card-surface"><div className="card-heading"><div><div className="section-kicker">03 / memória de oficina</div><h2>Últimos cálculos</h2></div>{history.length > 0 && <button className="icon-button" onClick={clearHistory} aria-label="Limpar histórico"><Trash2 size={16} /></button>}</div>{history.length === 0 ? <div className="empty-history"><History size={22} /><p>Seus cálculos salvos aparecem aqui.<br /><span>Útil para comparar lotes e peças parecidas.</span></p></div> : <div className="history-list">{history.map((item) => <div className="history-row" key={item.id}><div className="history-bullet" /><div className="history-main"><strong>{item.material} <span>·</span> {item.shape}</strong><small>{item.summary} · {item.timestamp}</small></div><strong className="history-weight">{formatNumber(item.total)} kg</strong></div>)}</div>}</div><div className="quick-card"><div className="quick-top"><div className="quick-icon"><Ruler size={18} /></div><div><div className="section-kicker light">atalho de calculadora</div><h2>Redondo de aço</h2></div></div><p>Para aço carbono, use a constante de chão de fábrica:</p><div className="quick-formula">D × D × <b>0,00617</b> = kg/m</div><div className="quick-example">Ø 100 mm × 1.000 mm <strong>→ 61,7 kg</strong></div></div></section>
 
+        <section className="ref-card card-surface"><div className="section-kicker">03 / tabela rápida</div><h2>Peso do aço sem calculadora</h2><p className="ref-sub">Multiplicador em kg/m (aço 7,85). Medidas em mm.</p>
+          <div className="ref-grid">{[
+            ["Chapa", "7,85 · t", "t = 3", "23,55 kg/m²"],
+            ["Barra chata", "0,00785 · a · b", "40 × 5", "1,57 kg/m"],
+            ["Redondo", "0,006165 · d²", "Ø20", "2,47 kg/m"],
+            ["Quadrado", "0,00785 · a²", "20 × 20", "3,14 kg/m"],
+            ["Tubo redondo", "0,02466 · t · (D − t)", "48,3 × 3,2", "3,56 kg/m"],
+            ["Tubo retangular", "0,0157 · t · (a + b − 2t)", "60 × 40 × 3", "4,43 kg/m"],
+            ["Cantoneira", "0,00785 · t · (a + b − t)", "50 × 50 × 5", "3,73 kg/m"],
+            ["Outro metal", "× ρ / 7,85", "inox 7,90: + 0,6 %", "alumínio: × 0,344"],
+          ].map(([n, f, e, r]) => <div key={n} className="ref-item"><strong>{n}</strong><code>{f}</code><small>{e}</small><b>{r}</b></div>)}</div>
+          <p className="ref-sub">Tubo retangular e cantoneira sem raios de concordância. Densidades: aço 7,85 · inox 7,90 · alumínio 2,70 · cobre 8,96 · latão 8,50 · titânio 4,51 · ferro fundido 7,20 g/cm³.</p>
+        </section>
         <footer className="footer"><div><b>PesoCerto</b> · calculadora de peso para usinagem</div><div>feito para medir melhor, movimentar com mais segurança</div></footer>
       </main>
     </div>
