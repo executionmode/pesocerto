@@ -1,0 +1,12 @@
+{
+  "name": "PesoCerto — Calculadora de Peso para Usinagem",
+  "short_name": "PesoCerto",
+  "description": "Calculadora prática de peso para materiais e formatos de usinagem.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eeeae4",
+  "theme_color": "#232e33",
+  "orientation": "portrait-primary",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
