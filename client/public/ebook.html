@@ -10,20 +10,20 @@ main{max-width:620px;margin:0 auto;padding:12px}
 img{display:block;width:100%;height:auto;margin:0 0 12px;border-radius:8px}
 footer{text-align:center;padding:12px 16px 40px;font-size:16px;line-height:1.9}
 footer a:not(.b){color:#ff8a80}
-nav{display:flex;gap:8px;max-width:620px;margin:0 auto;padding:12px 12px 0}nav button{flex:1;font:600 16px system-ui,Arial,sans-serif;padding:12px 4px;border-radius:10px;border:2px solid #34464d;background:#1b2527;color:#f3f1ec}nav button[aria-pressed=true]{border-color:#d63838;background:#422629}
+nav{display:flex;flex-wrap:wrap;gap:8px;max-width:620px;margin:0 auto;padding:12px 12px 0}nav button{flex:1 1 28%;font:600 16px system-ui,Arial,sans-serif;padding:12px 4px;border-radius:10px;border:2px solid #34464d;background:#1b2527;color:#f3f1ec}nav button[aria-pressed=true]{border-color:#d63838;background:#422629}
 </style></head><body>
 <header><b id="t">Furos em Círculo</b><a class="b" id="d" href="/ebook/furos-em-circulo.pdf" download>Baixar PDF</a></header>
-<nav aria-label="Idioma"><button data-l="pt">Português</button><button data-l="en">English</button><button data-l="es">Español</button></nav>
+<nav aria-label="Idioma"><button data-l="pt">Português</button><button data-l="en">English</button><button data-l="es">Español</button><button data-l="fr" lang="fr-CA">Français</button><button data-l="hi" lang="hi">हिन्दी</button></nav>
 <main id="m"></main>
 <footer><a id="c" href="/">Abrir o PesoCerto, calculadora de peso</a><br><a href="https://www.instagram.com/le_marcuss/">@le_marcuss</a></footer>
 <script>
-const I={"pt": {"n": 16, "w": 851, "h": 1512, "pdf": "/ebook/furos-em-circulo.pdf", "pre": "p", "t": "Furos em Círculo", "b": "Baixar PDF", "pg": "Página", "c": "Abrir o PesoCerto, calculadora de peso", "l": "pt-BR"}, "en": {"n": 15, "w": 850, "h": 1512, "pdf": "/ebook/bolt-circle-holes-en.pdf", "pre": "en", "t": "Bolt Circle Holes", "b": "Download PDF", "pg": "Page", "c": "", "l": "en"}, "es": {"n": 15, "w": 850, "h": 1512, "pdf": "/ebook/agujeros-en-circulo-es.pdf", "pre": "es", "t": "Agujeros en Círculo", "b": "Descargar PDF", "pg": "Página", "c": "", "l": "es"}};
+const I={"pt": {"n": 16, "w": 851, "h": 1512, "pdf": "/ebook/furos-em-circulo.pdf", "pre": "p", "t": "Furos em Círculo", "b": "Baixar PDF", "pg": "Página", "c": "Abrir o PesoCerto, calculadora de peso", "l": "pt-BR"}, "en": {"n": 15, "w": 850, "h": 1512, "pdf": "/ebook/bolt-circle-holes-en.pdf", "pre": "en", "t": "Bolt Circle Holes", "b": "Download PDF", "pg": "Page", "c": "", "l": "en"}, "es": {"n": 15, "w": 850, "h": 1512, "pdf": "/ebook/agujeros-en-circulo-es.pdf", "pre": "es", "t": "Agujeros en Círculo", "b": "Descargar PDF", "pg": "Página", "c": "", "l": "es"}, "fr": {"n": 15, "w": 850, "h": 1512, "pdf": "/ebook/cercle-de-percage-fr.pdf", "pre": "fr", "t": "Cercle de perçage", "b": "Télécharger", "pg": "Page", "c": "", "l": "fr-CA"}, "hi": {"n": 15, "w": 850, "h": 1512, "pdf": "/ebook/bolt-circle-hi.pdf", "pre": "hi", "t": "बोल्ट सर्कल होल", "b": "PDF डाउनलोड", "pg": "पेज", "c": "", "l": "hi"}};
 const $=id=>document.getElementById(id);
 function show(k){const x=I[k];document.documentElement.lang=x.l;document.title="Ebook "+x.t;$("t").textContent=x.t;$("d").textContent=x.b;$("d").href=x.pdf;$("c").textContent=x.c;$("c").hidden=!x.c;
 $("m").replaceChildren(...Array.from({length:x.n},(_,i)=>{const e=new Image(x.w,x.h);if(i>1)e.loading="lazy";e.alt=x.pg+" "+(i+1);e.src="/ebook/"+x.pre+String(i+1).padStart(2,"0")+".webp";return e}));
 document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===k))}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{show(b.dataset.l);scrollTo(0,0)});
-// idioma: ?l=en na URL, senão o do celular (português, espanhol; os demais abrem em inglês)
+// idioma: ?l=en na URL, senão o do celular (pt, es, fr, hi; os demais abrem em inglês)
 const q=new URLSearchParams(location.search).get("l"),n=(navigator.language||"pt").slice(0,2).toLowerCase();
 show(I[q]?q:I[n]?n:"en");
 </script>
