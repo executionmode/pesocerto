@@ -160,11 +160,78 @@ function ShapeSketch({ shape, material }: { shape: ShapeKey; material: Material 
   );
 }
 
+function isStandalone() {
+  return window.matchMedia("(display-mode: standalone)").matches || (navigator as any).standalone === true;
+}
+
+function installGuide(): { title: string; steps: string[]; copyLink: boolean } {
+  const ua = navigator.userAgent;
+  // iPad recente se apresenta como Mac, mas tem tela de toque
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const inApp = /Instagram|FBAN|FBAV|FB_IAB|Threads|Barcelona|TikTok|musical_ly/i.test(ua);
+  if (inApp) return {
+    title: "Primeiro, saia do Instagram",
+    steps: [
+      "Toque nos três pontinhos (•••) no canto de cima da tela.",
+      ios ? "Escolha “Abrir no navegador externo” (abre no Safari)." : "Escolha “Abrir no navegador externo” (abre no Chrome).",
+      "Lá, toque em “Instalar app” de novo.",
+    ],
+    copyLink: true,
+  };
+  if (ios) return {
+    title: "Instalar no iPhone ou iPad",
+    steps: [
+      "Toque em Compartilhar (quadrado com seta para cima). Se não aparecer, toque antes nos três pontinhos (•••).",
+      "Role a lista e toque em “Adicionar à Tela de Início”.",
+      "Toque em “Adicionar”. O PesoCerto vai aparecer junto dos seus apps.",
+    ],
+    copyLink: false,
+  };
+  if (/Android/i.test(ua)) return {
+    title: "Instalar no Android",
+    steps: [
+      "Abra o menu do navegador (três pontinhos ou três risquinhos).",
+      "Toque em “Instalar app” ou “Adicionar à tela inicial”.",
+      "Confirme. O PesoCerto vai aparecer junto dos seus apps.",
+    ],
+    copyLink: false,
+  };
+  return {
+    title: "Instalar no computador",
+    steps: [
+      "No Chrome ou no Edge, clique no ícone de instalar no fim da barra de endereço.",
+      "Se não aparecer, abra o menu do navegador e procure “Instalar”.",
+      "No Mac com Safari: menu Arquivo, “Adicionar ao Dock”.",
+    ],
+    copyLink: false,
+  };
+}
+
+function InstallHelp({ onClose }: { onClose: () => void }) {
+  const guide = installGuide();
+  const copyLink = async () => {
+    try { await navigator.clipboard.writeText(window.location.origin); toast.success("Link copiado"); }
+    catch { toast.info(`Digite no navegador: ${window.location.host}`); }
+  };
+  return (
+    <div className="install-overlay" onClick={onClose}>
+      <div className="install-sheet" role="dialog" aria-modal="true" aria-labelledby="install-title" onClick={(event) => event.stopPropagation()}>
+        <h2 id="install-title">{guide.title}</h2>
+        <ol>{guide.steps.map((step) => <li key={step}>{step}</li>)}</ol>
+        {guide.copyLink && <button className="secondary-button" onClick={copyLink}><Copy size={16} /> Copiar link</button>}
+        <button className="primary-button" onClick={onClose} autoFocus>Entendi</button>
+      </div>
+    </div>
+  );
+}
+
 function App() {
   const [form, setForm] = useState<FormState>(initialForm);
   const [history, setHistory] = useState<Calculation[]>([]);
   const [installPrompt, setInstallPrompt] = useState<any>(null);
   const [copied, setCopied] = useState(false);
+  const [installHelp, setInstallHelp] = useState(false);
+  const [installed, setInstalled] = useState(isStandalone);
 
   useEffect(() => {
     const saved = localStorage.getItem("peso-certo-history");
@@ -173,7 +240,12 @@ function App() {
     }
     const handleInstall = (event: Event) => { event.preventDefault(); setInstallPrompt(event); };
     window.addEventListener("beforeinstallprompt", handleInstall);
-    return () => window.removeEventListener("beforeinstallprompt", handleInstall);
+    const handleInstalled = () => { setInstalled(true); setInstallHelp(false); };
+    window.addEventListener("appinstalled", handleInstalled);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", handleInstall);
+      window.removeEventListener("appinstalled", handleInstalled);
+    };
   }, []);
 
   const material = materials[form.material];
@@ -250,7 +322,7 @@ function App() {
   };
 
   const install = async () => {
-    if (!installPrompt) { toast.info("No Android: abra o menu do navegador e escolha 'Instalar app'."); return; }
+    if (!installPrompt) { setInstallHelp(true); return; }
     installPrompt.prompt(); await installPrompt.userChoice; setInstallPrompt(null);
   };
 
@@ -261,8 +333,9 @@ function App() {
     <div className="app-shell">
       <header className="topbar">
         <div className="brand-lockup"><div className="brand-mark"><Weight size={19} strokeWidth={2.6} /></div><div><div className="brand-name">Peso<span>Certo</span></div><div className="brand-caption">usinagem · cálculo rápido</div></div></div>
-        <div className="top-actions"><div className="live-pill"><span className="live-dot" /> funciona offline</div><button className="install-btn" onClick={install}><Download size={16} /> Instalar app</button></div>
+        <div className="top-actions"><div className="live-pill"><span className="live-dot" /> funciona offline</div>{!installed && <button className="install-btn" onClick={install}><Download size={16} /> Instalar app</button>}</div>
       </header>
+      {installHelp && <InstallHelp onClose={() => setInstallHelp(false)} />}
 
       <main className="main-wrap">
         <section className="hero-strip">

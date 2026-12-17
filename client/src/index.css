@@ -147,3 +147,13 @@ button:focus-visible, input:focus-visible { outline: 3px solid #d6383855; outlin
 }
 .field-label { gap: 10px; flex-wrap: wrap; }
 .dimensions-head { gap: 10px; flex-wrap: wrap; }
+
+/* Passo a passo de instalação */
+.install-overlay { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-end; justify-content: center; background: #0b0f11c7; padding: 16px; padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+.install-sheet { width: 100%; max-width: 440px; max-height: 100%; overflow-y: auto; background: #222b2f; color: #edf1ec; border: 1px solid #3b474c; border-radius: 14px; padding: 22px 20px; }
+.install-sheet h2 { font-size: 21px; font-weight: 800; margin-bottom: 14px; }
+.install-sheet ol { list-style: decimal; padding-left: 24px; margin-bottom: 18px; }
+.install-sheet li { font-size: 16px; line-height: 1.45; margin-bottom: 11px; }
+.install-sheet li::marker { color: #ff6b63; font-weight: 800; }
+.install-sheet button { width: 100%; min-height: 48px; font-size: 16px; margin-top: 8px; }
+@media (min-width: 701px) { .install-overlay { align-items: center; } }
